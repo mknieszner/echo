@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Echo — za każdym feedbackiem stoi historia</title>
+  <meta name="description" content="Zobacz, jak Echo prowadzi krótki wywiad z użytkownikiem i pomaga zrozumieć, skąd wzięła się jego ocena.">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <div class="hero">
+  <svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="ink"><stop stop-color="#4183ff"/><stop offset=".32" stop-color="#83bdff"/><stop offset=".62" stop-color="#5455ff"/><stop offset="1" stop-color="#228cff"/></linearGradient>
+      <path id="sound" d="M4 13v10m7-16v22m7-26v30m7-23v16m7-12v8" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round"/>
+    </defs>
+    <g id="waves" stroke="url(#ink)" fill="none"></g>
+  </svg>
+  <header>
+    <strong><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#sound"/></svg>Echo</strong>
+    <nav>
+      <button id="info">Jak działa Echo?</button>
+      <a href="https://github.com/mknieszner/echo">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.5 9c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.2a11 11 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        GitHub ↗
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Za każdym feedbackiem<br><em>stoi historia.</em></h1>
+      <p><b>Kolejna ankieta do wypełnienia?</b><br>Z&nbsp;Echo wystarczy krótka rozmowa. Podziel się swoim doświadczeniem, a&nbsp;Echo dopyta o&nbsp;to, co naprawdę ważne.</p>
+      <div class="action">
+        <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon"/></svg><span>Odtwórz demo</span></button>
+      </div>
+    </section>
+    <section class="player" aria-label="Symulacja rozmowy z Echo">
+      <div class="bar"><b><i></i> Przykładowa rozmowa</b><span>Shopper</span></div>
+      <div id="scene" aria-live="polite"></div>
+      <div class="controls">
+        <button id="toggle" aria-label="Odtwórz"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon"/></svg></button>
+        <input type="range" min="0" max="30" step="0.1" value="0" aria-label="Przewiń pokaz">
+        <time>0:00 / 0:30</time>
+        <button id="reset" aria-label="Od początku" title="Od początku"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+      </div>
+    </section>
+  </main>
+  </div>
+  <section class="foundations" aria-labelledby="why">
+    <h2 id="why">Co wyróżnia Echo?</h2>
+    <div>
+      <article>
+        <div class="feature-title">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 8 13-6 13 6-13 6Z" fill="#fff" fill-opacity=".26"/><path d="m3 15 13 6 13-6M3 22l13 6 13-6"/></svg>
+          <h3>Kompetencja produktowa</h3>
+          <p>Rozumiem, z czym pracujesz.</p>
+        </div>
+        Znam funkcje produktu opisane przez Twój zespół. Możesz od razu przejść do tego, co chcesz zmienić.
+      </article>
+      <article>
+        <div class="feature-title">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M28 15c0 6.4-5.3 11-12 11-1.8 0-3.5-.3-5-.9L4 28l1.9-6.7A10 10 0 0 1 4 15C4 8.6 9.3 4 16 4s12 4.6 12 11Z" fill="#fff" fill-opacity=".12"/><path d="M10 14v2m4-5v8m4-9v10m4-7v4"/></svg>
+          <h3>Adaptacyjna konwersacja</h3>
+          <p>Wiem, o co warto Cię zapytać.</p>
+        </div>
+        Każda Twoja odpowiedź nadaje kierunek rozmowie. Na jej podstawie dobieram kolejne pytanie, żeby lepiej zrozumieć Twoje potrzeby.
+      </article>
+      <article>
+        <div class="feature-title">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C12 25 3 19 3 11.6A7 7 0 0 1 16 8a7 7 0 0 1 13 3.6C29 19 20 25 16 28Z" fill="#fff" fill-opacity=".18"/><path d="M8 16h4l2-4 3.4 8 2.1-4H24"/></svg>
+          <h3>Inteligencja emocjonalna</h3>
+          <p>Doceniam Twoje zaangażowanie.</p>
+        </div>
+        Od razu daję Ci znać, że Twoja opinia ma znaczenie. Dzięki trafnym podpowiedziom odpowiesz jednym kliknięciem.
+      </article>
+    </div>
+  </section>
+  <footer>
+    Buduj z Echo kulturę feedbacku.
+    <p>Ułatw zespołowi rozmowę o tym, co działa i co warto zmienić w codziennej pracy.</p>
+  </footer>
+  <dialog aria-labelledby="about">
+    <form method="dialog"><button aria-label="Zamknij">×</button></form>
+    <h2 id="about">Jak działa Echo?</h2>
+    <b>1. Tworzysz kampanię</b>
+    <p>Opisujesz produkt, ustalasz styl rozmowy i określasz, o co agent AI ma pytać użytkowników.</p>
+    <b>2. Użytkownik ocenia produkt</b>
+    <p>Echo dobiera kolejne pytania do wypowiedzi rozmówcy. Użytkownik może wybrać podpowiedź, napisać własną odpowiedź lub zakończyć rozmowę.</p>
+    <b>3. Analizujesz wyniki</b>
+    <p>Wyniki kampanii możesz analizować manualnie lub z pomocą AI.</p>
+  </dialog>
+</body>
+</html>
