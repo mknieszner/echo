@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feedback-agent
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: feedback-agent}
+  template:
+    metadata:
+      labels: {app: feedback-agent}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: collector
+          image: feedback-agent:poc
+          ports:
+            - {containerPort: 8080, name: http}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {memory: 1536Mi, cpu: 500m}
+            limits: {memory: 2Gi, cpu: "2"}
+          env:
+            - {name: CERT_FILE, value: /settings/public.crt}
+            - name: LLM_API_KEY
+              valueFrom:
+                secretKeyRef: {name: feedback-access, key: LLM_API_KEY}
+            - name: JIRA_TOKEN
+              valueFrom:
+                secretKeyRef: {name: feedback-access, key: JIRA_TOKEN}
+          envFrom:
+            - configMapRef: {name: feedback-settings}
+          volumeMounts:
+            - {name: scratch, mountPath: /tmp}
+            - {name: campaign, mountPath: /settings, readOnly: true}
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: http}
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+      volumes:
+        - name: scratch
+          emptyDir: {medium: Memory, sizeLimit: 768Mi}
+        - name: campaign
+          configMap: {name: feedback-campaign}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: feedback-agent
+spec:
+  selector: {app: feedback-agent}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: feedback-agent
+  annotations:
+    haproxy.router.openshift.io/timeout: 200s
+spec:
+  to: {kind: Service, name: feedback-agent}
+  port: {targetPort: http}
+  tls: {termination: edge, insecureEdgeTerminationPolicy: Redirect}

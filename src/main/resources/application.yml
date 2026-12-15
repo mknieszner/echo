@@ -1,0 +1,19 @@
+feedback:
+  max-responses: ${FEEDBACK_MAX_RESPONSES:8}
+  jira:
+    system-name-field: ${JIRA_SYSTEM_NAME_FIELD:summary}
+    system-message-field: ${JIRA_SYSTEM_MESSAGE_FIELD:description}
+    initial-prompt-field: ${JIRA_INITIAL_PROMPT_FIELD:customfield_10001}
+logging.level.com.microsoft.copilot: "OFF"
+spring:
+  threads.virtual.enabled: true
+  mvc.async.request-timeout: 180s
+  servlet.multipart.enabled: false
+server:
+  error.include-message: never
+  compression.enabled: false
+management.endpoint.health.probes.enabled: true
+---
+spring.config.activate.on-profile: reviewer
+server.address: 127.0.0.1
+server.port: 8090

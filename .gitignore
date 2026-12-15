@@ -1,0 +1,60 @@
+# Maven / Spring Boot
+/target/
+*.log
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# Angular / npm
+node_modules/
+/frontend/.angular/
+/frontend/dist/
+/frontend/coverage/
+/frontend/out-tsc/
+
+# Python test tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local deployment settings and credentials
+.env
+.env.*
+*.env
+*.env.local
+!.env.example
+!*.env.example
+application-local*.yml
+application-local*.yaml
+application-local*.properties
+openai_token.txt
+jira_token.txt
+/secrets/
+.kube/
+kubeconfig
+
+# Local keys, certificates and encrypted feedback
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.enc
+
+# IDE and operating system
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+Desktop.ini
+

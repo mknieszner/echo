@@ -1,0 +1,110 @@
+<header>
+  <strong><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 13v10m7-16v22m7-26v30m7-23v16m7-12v8"/></svg>Echo</strong>
+  @if(!config()?.review){
+    <span class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5c0 5-3 8-8 10.5C7 19 4 16 4 11V6Z"/><path d="m8.6 11.6 2.3 2.3 4.7-5"/></svg>Ankieta jest anonimowa</span>
+  }
+</header>
+<main>
+@if(config()?.review){
+  <h1>Opinie pracowników</h1>
+  <p>Średnia ocena · {{average()}} / 5 &nbsp; Odczytane · {{reports().length}} &nbsp; Zakończone · {{completed()}} &nbsp; Pominięte · {{skipped()}}</p>
+  <input class="input" type="search" #term placeholder="Szukaj w opiniach pracowników" aria-label="Szukaj w opiniach" (input)="search.set(term.value)">
+  <small>Pasujące rozmowy · {{matches().length}}</small>
+  @for(r of matches();track r.id){
+    <details><summary>{{r.product}} · {{r.messages[0]?.content}} · {{r.duration}} s</summary>
+      @for(m of r.messages;track $index){<article [class.mine]="m.role==='user'">{{m.content}}</article>}
+      <small>{{r.id}} · {{r.reason}}</small>
+    </details>
+  }
+} @else if(config()) {
+
+  <div class="visual" aria-hidden="true">
+    <svg class="ribbon" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="tint"><stop stop-color="#427eaf"/><stop offset=".32" stop-color="#254d80"/><stop offset=".55" stop-color="#7399bc"/><stop offset=".77" stop-color="#234f85"/><stop offset="1" stop-color="#5086b9"/></linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#tint)" stroke-width=".95">
+        @for(path of waves;track path){<path [attr.d]="path"/>}
+      </g>
+    </svg>
+    <div class="orb" [class.thinking]="busy()">
+      @if(done()){
+        <svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
+      } @else {
+        @for(h of [11,23,39,19,30,13];track h){<i [style.height.%]="h*1.25"></i>}
+      }
+    </div>
+  </div>
+  @if(done()){
+    <h1>Dziękujemy za opinię!</h1>
+    <p>{{queued() ? 'Twoja opinia czeka na zapis.' : 'Rozmowa została zapisana.'}} Możesz zamknąć tę kartę.</p>
+  } @else if(!messages().length){
+    <h1>Jak oceniasz pracę<br>z narzędziem <em>{{config()?.product}}</em>?</h1>
+    <p>Wybierz ocenę, żeby rozpocząć krótką rozmowę z AI.</p>
+      <div class="panel">
+        <div class="ratings" role="group" aria-label="Oceń od 1 do 5">
+          @for(m of moods;track m.label;let i=$index){
+            <button type="button" class="rating" [style.--tone]="m.color"
+              [attr.aria-label]="(i+1)+' z 5 · '+m.label" [disabled]="busy()" (click)="send(''+(i+1),true)">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23" fill="var(--tone)"/>
+                <g fill="#102942"><ellipse cx="16.5" cy="19" rx="1.8" ry="2.6"/><ellipse cx="31.5" cy="19" rx="1.8" ry="2.6"/></g>
+                <path [attr.d]="m.mouth" stroke="#102942" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              </svg>
+              {{i+1}}
+            </button>
+          }
+        </div>
+        <div class="legend"><span>Bardzo źle</span><span>Świetnie</span></div>
+      </div>
+
+  } @else {
+    <h1 class="chat-title">{{config()?.product}}</h1>
+  }
+  @if(score();as score){
+    <div class="score">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" [attr.fill]="moods[score-1].color"/>
+        <g fill="#102942"><ellipse cx="16.5" cy="19" rx="1.8" ry="2.6"/><ellipse cx="31.5" cy="19" rx="1.8" ry="2.6"/></g>
+        <path [attr.d]="moods[score-1].mouth" fill="none" stroke="#102942" stroke-width="2.6"/>
+      </svg>
+      Twoja ocena <b>{{score}}/5</b>
+    </div>
+  }
+  @if(messages().length){
+    <section class="conversation" aria-label="Rozmowa z asystentem AI">
+      <div class="thread" aria-live="polite">
+        @for(m of messages();track $index){
+          @if($index>0){
+            @if(m.role==='assistant'){<div class="byline">Echo <span>Asystent AI</span></div>}
+            <article [class.mine]="m.role==='user'">{{m.content}}</article>
+          }
+        }
+        @if(busy() && messages().at(-1)?.role==='user'){
+          <div class="byline">Echo <span>Asystent AI</span></div>
+          <article>{{reply().replace('[END]','') || 'Chwileczkę…'}}</article>
+        }
+      </div>
+      @if(!done() && !error()){
+        <div class="input">
+          <textarea #box rows="2" maxlength="2000" aria-label="Twoja opinia" placeholder="Napisz, co myślisz…" [disabled]="busy()"
+            (keydown.enter)="enter($event,submit)"></textarea>
+          <button #submit [disabled]="busy()" aria-label="Wyślij" (click)="box.value.trim() && send(box.value.trim()); box.value=''">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+          </button>
+        </div>
+      }
+    </section>
+  }
+  @if(!done()){
+    @if(messages().length > 1){
+      <button class="finish" [disabled]="busy()" (click)="send('')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        Zakończ i zapisz opinię
+      </button>
+    }
+    <small class="note">Nie podawaj danych osobowych ani informacji poufnych.</small>
+  }
+}
+@if(error()){<p role="alert">{{error()}}</p>}
+</main>

@@ -1,0 +1,79 @@
+@import '@fontsource-variable/manrope';
+*{box-sizing:border-box}
+:root{--ink:#0b203d;--soft:#526781;--accent:#174579;--edge:#dce5ef}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse 66% 420px at 50% 12%,#d9e9fa 0,transparent 95%),linear-gradient(175deg,#f8fbff,#f1f6fc 55%,#f9fbfd);font:500 16px/1.55 'Manrope Variable',system-ui,sans-serif;min-height:100vh}
+header,strong,.privacy,.visual,.orb,.score,.byline,.finish,.input,.input button{display:flex;align-items:center}
+header{justify-content:space-between;padding:24px clamp(20px,4.6vw,80px)}
+strong{font-size:26px;font-weight:800;letter-spacing:-1.3px;gap:10px}
+svg{display:block}
+header svg,.input svg,.finish svg,.orb svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:20px}
+strong svg{width:30px;color:var(--accent);stroke-width:4.6}
+.privacy{gap:7px;color:#3e5570;font-size:13px;font-weight:650}
+.privacy svg{width:18px;color:var(--accent)}
+main{width:min(668px,calc(100% - 40px));margin:clamp(20px,6vh,78px) auto 0;padding-bottom:38px;text-align:center}
+.visual{isolation:isolate;position:relative;justify-content:center;height:84px}
+.ribbon{position:absolute;width:100vw;height:clamp(160px,19vw,286px);z-index:-1;opacity:.34;pointer-events:none;mask-image:linear-gradient(to right,#0008,#000 20%,#0003 48%,#0003 52%,#000 80%,#0008)}
+html{overflow-x:clip}
+.orb{position:relative;justify-content:center;gap:5%;width:84px;aspect-ratio:1;border-radius:50%;color:white;background:radial-gradient(ellipse at 29% 15%,#e5f5ff 0,#87bbea 13%,transparent 42%),radial-gradient(ellipse at 72% 95%,#3474af,transparent 45%),linear-gradient(140deg,#316da8 25%,#123a70 59%,#051c40);box-shadow:inset 0 2px 6px #ffffffbf,inset 0 -3px 5px #061d4466,0 14px 28px -8px #163d6d55,0 0 0 7px #ffffff80,0 0 0 8px #a3bfd988}
+.orb svg{width:48%;stroke-width:2.4}
+i{width:4.6%;background:white;border-radius:10px;box-shadow:0 1px 3px #091e384d}
+.thinking i{animation:pulse .85s ease-in-out infinite alternate}
+.thinking i:nth-child(2n){animation-delay:-.55s}
+.thinking i:nth-child(3n){animation-delay:-.3s}
+@keyframes pulse{from{transform:scaleY(.5)}to{transform:scaleY(1.35)}}
+h1{font-size:clamp(31px,4.4vw,46px);letter-spacing:-.048em;font-weight:780;line-height:1.16;margin:30px 0 14px;overflow-wrap:anywhere;text-wrap:balance}
+h1.chat-title{font-size:clamp(30px,4vw,39px)}
+em{color:var(--accent);font-style:normal}
+p,small{color:var(--soft)}
+p{margin:0 auto 32px}
+small{display:block;font-size:13px}
+button,input,textarea,summary{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:0;background:none}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #3476af;outline-offset:3px}
+.score{gap:8px;justify-content:center;color:var(--soft);font-size:15px}
+.score svg{width:24px}
+.score b{font-weight:780;color:var(--ink)}
+.panel,.conversation,details{background:#ffffffed;border:1px solid white;box-shadow:0 18px 56px -20px #12385b26,0 4px 12px #102e490a,0 0 0 1px #33557910;border-radius:28px;padding:clamp(16px,4vw,32px)}
+.panel,.conversation{margin:32px auto 0}
+.ratings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.3vw,14px)}
+.rating{border:1px solid var(--edge);background:linear-gradient(#fff,#f6faff);border-radius:18px;padding:clamp(12px,2vw,20px) 0 10px;font-size:18px;font-weight:750;transition:transform .18s,box-shadow .18s}
+.rating svg{display:block;width:min(70%,54px);margin:0 auto 9px;filter:drop-shadow(0 5px 5px color-mix(in srgb,var(--tone) 35%,transparent))}
+.rating:is(:hover,:focus-visible):enabled{transform:translateY(-4px);border-color:var(--tone);background:color-mix(in srgb,var(--tone) 16%,white);box-shadow:0 8px 18px #16385415}
+.rating:active:enabled{transform:scale(.97)}
+.legend{display:flex;justify-content:space-between;margin:14px 5px 0;font-size:13px;color:var(--soft);font-weight:650}
+.thread,details{text-align:left}
+.byline{gap:8px;font-size:14px;font-weight:800;color:var(--accent)}
+.byline span{font-size:13px;font-weight:550;color:var(--soft)}
+.byline span:before{content:'·';margin-right:8px}
+article{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:630;line-height:1.48;letter-spacing:-.02em;font-size:clamp(18px,2.4vw,21px);margin:7px 0 0}
+.mine{margin:22px 0 22px auto;background:#e6f0fc;color:#12365e;width:fit-content;max-width:90%;font-size:16px;font-weight:550;letter-spacing:0;border-radius:19px 19px 5px 19px;padding:12px 18px}
+details{margin-top:16px;overflow-wrap:anywhere}
+details article{font-size:16px}
+.input{width:100%;margin:24px 0 0;border:1px solid #cfdae7;border-radius:18px;background:#f7fafd;padding:16px 14px 16px 18px;gap:12px;transition:box-shadow .2s,border-color .2s}
+.input:focus-within{outline:0;border-color:#356c9d;box-shadow:0 0 0 4px #2864a116;background:white}
+textarea{width:100%;field-sizing:content;min-height:3em;max-height:10em;line-height:1.5;border:none;padding:0;outline:none;resize:none;background:none}
+textarea::placeholder{color:#63768d}
+.input button{justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;color:#fff;background:linear-gradient(140deg,#2b649c,#092951);box-shadow:inset 0 1px 2px #ffffff80,0 4px 10px #102d532e}
+.input svg{width:24px;stroke-width:2}
+.input button:enabled:hover{background:#071f40}
+.finish{margin:16px auto 0;gap:7px;padding:10px 16px;font-size:14px;color:#164677;font-weight:720;border-radius:24px}
+.finish:hover{background:#e1ecf8}
+.note{margin:22px auto 0;text-wrap:balance}
+.finish+.note{margin-top:9px}
+[role=alert]{color:#932f36;margin-top:22px}
+@media(max-height:760px),(max-width:540px){
+  header{padding-block:16px}main{margin-top:16px;padding-bottom:22px}
+  .orb{width:66px}.visual{height:66px}h1{margin-top:22px}
+  .conversation,.panel{margin-top:22px}.input{margin-top:18px}
+}
+@media(max-width:540px){
+  main{width:calc(100% - 28px)}strong{font-size:22px;gap:7px}strong svg{width:25px}
+  .privacy{font-size:12px;gap:5px}.privacy svg{width:16px}
+  .ribbon{height:120px}.conversation{padding:21px 17px;border-radius:23px}
+  .rating{border-radius:13px;font-size:16px}.panel{padding:12px;border-radius:20px}
+  .legend{font-size:12px}.note{font-size:12px}p{font-size:15px}
+  .input{padding:13px;gap:6px}.input button{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
