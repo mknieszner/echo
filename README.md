@@ -1,5 +1,23 @@
 # Feedback Agent
 
+Echo zbiera opinie o narzędziu podczas krótkiej rozmowy z asystentem AI. Poniższe zrzuty pokazują przykładową ankietę dla fikcyjnego systemu CRM Demo.
+
+## Jak wygląda ankieta?
+
+### 1. Ocena narzędzia
+
+Użytkownik wybiera ocenę od 1 do 5. Jedno kliknięcie rozpoczyna rozmowę.
+
+![Ekran oceny CRM Demo z pięcioma ikonami od „Bardzo źle” do „Świetnie”](docs/screenshots/rating.jpg)
+
+### 2. Rozmowa z Echo
+
+Po ocenie 4/5 użytkownik wspomina o braku zapisanych filtrów. Echo dopytuje, jak użytkownik korzystałby z tej funkcji.
+
+![Rozmowa o wyszukiwaniu kontaktów i zapisywaniu filtrów w CRM Demo](docs/screenshots/conversation.jpg)
+
+## Budowanie aplikacji
+
 Jeden JAR dla Linux x64 i Windows x64. Spring Boot 4.2, Angular 22, Microsoft Copilot SDK 2.0.13.
 Budowanie wymaga Maven 3.9, JDK 21 lub 25 oraz Node 24 z npm. Obraz działa na JDK 25.
 
